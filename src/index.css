@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Mukta:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-krishi-cream text-slate-800 font-sans antialiased selection:bg-krishi-forest/10 selection:text-krishi-forest;
+    background-image: 
+      radial-gradient(rgba(30, 63, 32, 0.03) 1px, transparent 0),
+      radial-gradient(rgba(200, 90, 50, 0.02) 1px, transparent 0);
+    background-size: 24px 24px;
+    background-position: 0 0, 12px 12px;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full hover:bg-slate-400 transition-colors;
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  @apply bg-white/90 backdrop-blur-md border border-slate-100 shadow-xl shadow-slate-100/40;
+}
+
+.glass-card {
+  @apply bg-white/60 backdrop-blur-sm border border-white/80 shadow-md shadow-slate-100/10 hover:shadow-lg transition-all duration-300;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 3s ease-in-out infinite;
+}
+
+@keyframes fall-veg {
+  0% {
+    transform: translateY(-12vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.08;
+  }
+  90% {
+    opacity: 0.08;
+  }
+  100% {
+    transform: translateY(112vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.animate-fall-veg {
+  animation: fall-veg 16s linear infinite;
+}
+
+/* Input Styles */
+.krishi-input {
+  @apply w-full px-4 py-3 bg-white border border-slate-200 rounded-none focus:outline-none focus:ring-2 focus:ring-krishi-forest focus:border-transparent transition-all placeholder:text-slate-400;
+}
+
+.krishi-select {
+  @apply w-full px-4 py-3 bg-white border border-slate-200 rounded-none focus:outline-none focus:ring-2 focus:ring-krishi-forest focus:border-transparent transition-all appearance-none cursor-pointer;
+}
+
+.krishi-btn-primary {
+  @apply px-6 py-3 bg-krishi-forest hover:bg-krishi-forest-light text-white font-medium rounded-none transition-all duration-300 transform active:scale-95 shadow-md shadow-krishi-forest/20 hover:shadow-lg hover:shadow-krishi-forest/30 flex items-center justify-center gap-2;
+}
+
+.krishi-btn-secondary {
+  @apply px-6 py-3 bg-white hover:bg-slate-50 text-slate-700 font-medium border border-slate-200 rounded-none transition-all duration-300 transform active:scale-95 flex items-center justify-center gap-2;
+}
+
+.krishi-btn-clay {
+  @apply px-6 py-3 bg-krishi-clay hover:bg-krishi-clay-light text-white font-medium rounded-none transition-all duration-300 transform active:scale-95 shadow-md shadow-krishi-clay/10 hover:shadow-lg hover:shadow-krishi-clay/20 flex items-center justify-center gap-2;
+}
